@@ -1,0 +1,18 @@
+# Node / Angular
+node_modules/
+.angular/
+dist/
+coverage/
+*.log
+
+# Maven / Java
+target/
+*.class
+*.jar
+*.war
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

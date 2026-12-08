@@ -1,0 +1,61 @@
+<div class="page">
+  <div class="card">
+    <!-- ================= LOGGED IN ================= -->
+    @if (loggedInEmail) {
+      <div class="success-card" role="status" aria-live="polite">
+        <div class="success-icon" aria-hidden="true">✓</div>
+        <h1>Login Successful</h1>
+        <p>Signed in as {{ loggedInEmail }}</p>
+        <button type="button" class="btn btn-on-green" (click)="logout()">
+          Sign out
+        </button>
+      </div>
+    }
+
+    <!-- ================= LOGIN FORM ================= -->
+    @else {
+      <div class="brand">
+        <h1>Welcome back</h1>
+        <p>Enter your credentials to sign in</p>
+      </div>
+
+      <form #loginForm="ngForm" (ngSubmit)="onSubmit()" novalidate>
+        <div class="field">
+          <label for="email">Email</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            placeholder="you@example.com"
+            [(ngModel)]="email"
+            autocomplete="username"
+            required />
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            placeholder="Enter your password"
+            [(ngModel)]="password"
+            autocomplete="current-password"
+            required />
+        </div>
+
+        @if (errorMessage) {
+          <div class="error" role="alert">{{ errorMessage }}</div>
+        }
+
+        <button class="btn btn-primary" type="submit" [disabled]="loading">
+          {{ loading ? 'Signing in…' : 'Login' }}
+        </button>
+      </form>
+
+      <p class="hint">
+        Demo account: admin&#64;example.com &nbsp;/&nbsp; admin&#64;123
+      </p>
+    }
+  </div>
+</div>
