@@ -5,8 +5,8 @@ import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 /**
- * Lets the Angular dev server (any local port) call this API.
- * Tighten {@code allowedOriginPatterns} before deploying anywhere shared.
+ * Legacy CORS config. Actual CORS is now handled by SecurityConfig for better control.
+ * This remains for backward compatibility with any direct URL calls.
  */
 @Configuration
 public class CorsConfig implements WebMvcConfigurer {
@@ -14,8 +14,10 @@ public class CorsConfig implements WebMvcConfigurer {
     @Override
     public void addCorsMappings(CorsRegistry registry) {
         registry.addMapping("/api/**")
-                .allowedOriginPatterns("*")
-                .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
-                .allowedHeaders("*");
+                .allowedOrigins("http://localhost:4200")
+                .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH")
+                .allowedHeaders("*")
+                .allowCredentials(true)
+                .maxAge(3600);
     }
 }
