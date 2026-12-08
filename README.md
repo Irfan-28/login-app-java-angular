@@ -1,10 +1,17 @@
-# Simple Login App
+# Login App — Java + Angular
 
 Angular frontend + Java (Spring Boot) backend. Credentials live in a plain
 `.txt` file — no database.
 
+**Repository:** <https://github.com/Irfan-28/login-app-java-angular>
+
+```bash
+git clone https://github.com/Irfan-28/login-app-java-angular.git
+cd login-app-java-angular
 ```
-LOGIN 1/
+
+```
+login-app-java-angular/
 ├── backend/    Spring Boot API  (port 8080)
 └── frontend/   Angular app      (port 4200)
 ```
@@ -36,14 +43,15 @@ Seeded accounts:
 **1. Backend** (needs Java 21 + Maven)
 
 ```powershell
-cd "D:\LOGIN 1\backend"
+cd backend
 mvn spring-boot:run
 ```
 
 **2. Frontend** (needs Node)
 
 ```powershell
-cd "D:\LOGIN 1\frontend"
+cd frontend
+npm install
 npm start
 ```
 
