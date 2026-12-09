@@ -2,7 +2,8 @@
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
   "version": 1,
   "cli": {
-    "packageManager": "npm"
+    "packageManager": "npm",
+    "analytics": "c6b8d57c-76a0-4201-891d-63c43d079539"
   },
   "newProjectRoot": "projects",
   "projects": {
@@ -79,6 +80,11 @@
         },
         "serve": {
           "builder": "@angular/build:dev-server",
+          "options": {
+            "allowedHosts": [
+              "gradation-earpiece-tadpole.ngrok-free.dev"
+            ]
+          },
           "configurations": {
             "production": {
               "buildTarget": "frontend:build:production"
